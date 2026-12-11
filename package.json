@@ -1,0 +1,30 @@
+{
+  "name": "jonas-kuhn-archiv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "International Department of FILES — Jonas Kûhn Archiv (Static GitHub Pages & SEO Edition).",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-static-assets.mjs",
+    "build": "next build",
+    "start": "npx serve@latest out",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^1.90.0",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "unpdf": "^3.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.8.0"
+  }
+}

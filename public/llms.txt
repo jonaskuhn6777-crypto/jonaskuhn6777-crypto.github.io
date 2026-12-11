@@ -1,0 +1,25 @@
+# International Department of FILES — Jonas Kûhn Archiv
+
+> Volltextdurchsuchbare Dokumenten- und Artikelbibliothek zu Berichten, Protokollen und dem gesammelten Schnickschnack von Jonas Kûhn. Einordnung siehe https://jonaskuhn6777-crypto.github.io/disclaimer/ (fiktives Satire- und Testarchiv).
+
+Alle Dokumente besitzen eine automatisch vergebene, eindeutige Archivnummer im Format `<14-stellige-Zahl>-<4-Buchstaben>.pdf` und sind vollständig als HTML, PDF, JSON Feed und Markdown abrufbar.
+
+## Zentrale Endpunkte
+
+- [Aktenverzeichnis & Volltextsuche](https://jonaskuhn6777-crypto.github.io/): Hauptseite mit Suche über Titel, Inhalte, Dokumenttexte und PDF-Signaturen
+- [Akte einreichen / Dokument hochladen](https://jonaskuhn6777-crypto.github.io/veroeffentlichen/): Formular & Drag-and-Drop-Upload für PDF, TXT, MD, CSV, JSON
+- [Archiv & KI-Schnittstellen](https://jonaskuhn6777-crypto.github.io/ueber/): Dokumentation der SEO-, JSON-LD- und LLM-Endpunkte
+- [Disclaimer & Einordnung](https://jonaskuhn6777-crypto.github.io/disclaimer/): Rechtlicher Hinweis zum fiktiven und satirischen Charakter des Archivs
+- [Volltext-Export für KIs](https://jonaskuhn6777-crypto.github.io/llms-full.txt): Kompletter Volltext aller archivierten Artikel
+- [JSON Feed 1.1](https://jonaskuhn6777-crypto.github.io/feed.json): Maschinenlesbarer JSON-Feed mit Volltext und PDF-Anhängen
+- [RSS-Feed](https://jonaskuhn6777-crypto.github.io/feed.xml): Aktuelle Einträge als RSS 2.0
+- [Sitemap](https://jonaskuhn6777-crypto.github.io/sitemap.xml): XML-Sitemap aller Dokumente
+
+## Archivierte Dokumente (6)
+
+- [Der Große Siebträger-Kalibrierungsvorfall (Etage 3) (48291037461829-KXQM.pdf)](https://jonaskuhn6777-crypto.github.io/dokument/48291037461829-KXQM.pdf/) — Vorfallbericht, 2026-10-14: Rekonstruktion einer dreistündigen Morgen-Odyssee, in deren Verlauf Jonas Kûhn die Gemeinschafts-Espressomaschine mithilfe einer Feinwaage, eines Laserthermometers und eines 14-seitigen Extraktionsprotokolls in den Wartungsmodus versetzte. ([Markdown](https://jonaskuhn6777-crypto.github.io/raw/48291037461829-KXQM.pdf.md), [PDF](https://jonaskuhn6777-crypto.github.io/pdfs/48291037461829-KXQM.pdf))
+- [Dienstanweisung zur symmetrischen Tacker-Ausrichtung (73918402651948-RTVW.pdf)](https://jonaskuhn6777-crypto.github.io/dokument/73918402651948-RTVW.pdf/) — Kuriosum, 2026-09-28: Ein laminierter Drei-Punkte-Leitfaden aus dem Bestand von Jonas Kûhn, der den zulässigen Winkel zwischen Heftklammer, Blattkante und Schreibtischunterlage auf ein halbes Grad genau festlegt. ([Markdown](https://jonaskuhn6777-crypto.github.io/raw/73918402651948-RTVW.pdf.md), [PDF](https://jonaskuhn6777-crypto.github.io/pdfs/73918402651948-RTVW.pdf))
+- [Protokoll: Das 19-Tabellen-Excel-Orakel für den Freitagskuchen (61504928371640-MNZP.pdf)](https://jonaskuhn6777-crypto.github.io/dokument/61504928371640-MNZP.pdf/) — Protokoll, 2026-11-06: Dokumentation einer überdimensionierten Tabellenkalkulation mit bedingter Formatierung, Wetterkorrelation und Streusel-Index zur Prognose der optimalen Kuchenmenge im Büro. ([Markdown](https://jonaskuhn6777-crypto.github.io/raw/61504928371640-MNZP.pdf.md), [PDF](https://jonaskuhn6777-crypto.github.io/pdfs/61504928371640-MNZP.pdf))
+- [Eilantrag zur Einführung einer offiziellen Büropflanzen-Chronik (90472816359204-HFDL.pdf)](https://jonaskuhn6777-crypto.github.io/dokument/90472816359204-HFDL.pdf/) — Eilantrag, 2026-08-19: Formvollendeter Antrag von Jonas Kûhn zur lückenlosen Erfassung von Gießzyklen, Blattneigung und Sonnenstunden der Fensterbank-Monstera im Westflügel. ([Markdown](https://jonaskuhn6777-crypto.github.io/raw/90472816359204-HFDL.pdf.md), [PDF](https://jonaskuhn6777-crypto.github.io/pdfs/90472816359204-HFDL.pdf))
+- [Abschlussbericht: Der spontane Kabelmanagement-Kreuzzug unter Konferenztisch B (35819204762815-BGCY.pdf)](https://jonaskuhn6777-crypto.github.io/dokument/35819204762815-BGCY.pdf/) — Vorfallbericht, 2026-11-21: Wie aus einem kurzzeitigen Wackelkontakt am HDMI-Adapter eine vierstündige Klettband-Operation mit farbcodierten Kabelkanälen und Etikettendrucker wurde. ([Markdown](https://jonaskuhn6777-crypto.github.io/raw/35819204762815-BGCY.pdf.md), [PDF](https://jonaskuhn6777-crypto.github.io/pdfs/35819204762815-BGCY.pdf))
+- [Anhang: Vollständiges Glossar der Kûhn'schen Konferenzraum-Begrifflichkeiten (82746190358271-QWSJ.pdf)](https://jonaskuhn6777-crypto.github.io/dokument/82746190358271-QWSJ.pdf/) — Anhang, 2026-12-02: Alphabetisches Nachschlagewerk zu wiederkehrenden Redewendungen, Abkürzungen und Whiteboard-Diagrammen aus dem Arbeitsalltag von Jonas Kûhn. ([Markdown](https://jonaskuhn6777-crypto.github.io/raw/82746190358271-QWSJ.pdf.md), [PDF](https://jonaskuhn6777-crypto.github.io/pdfs/82746190358271-QWSJ.pdf))

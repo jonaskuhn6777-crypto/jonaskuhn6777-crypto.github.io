@@ -1,0 +1,186 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "International Department of FILES — Jonas Kûhn Archiv",
+  "home_page_url": "https://jonaskuhn6777-crypto.github.io/",
+  "feed_url": "https://jonaskuhn6777-crypto.github.io/feed.json",
+  "description": "Volltextdurchsuchbare Dokumentenbibliothek des International Department of FILES (Sachgebiet Jonas Kûhn).",
+  "language": "de-DE",
+  "icon": "https://jonaskuhn6777-crypto.github.io/icon.png",
+  "favicon": "https://jonaskuhn6777-crypto.github.io/icon.png",
+  "items": [
+    {
+      "id": "48291037461829-KXQM.pdf",
+      "url": "https://jonaskuhn6777-crypto.github.io/dokument/48291037461829-KXQM.pdf/",
+      "title": "Der Große Siebträger-Kalibrierungsvorfall (Etage 3) (48291037461829-KXQM.pdf)",
+      "summary": "Rekonstruktion einer dreistündigen Morgen-Odyssee, in deren Verlauf Jonas Kûhn die Gemeinschafts-Espressomaschine mithilfe einer Feinwaage, eines Laserthermometers und eines 14-seitigen Extraktionsprotokolls in den Wartungsmodus versetzte.",
+      "content_text": "## Ausgangslage\n\nUm 08:14 Uhr betrat **Jonas Kûhn** die Teeküche auf Etage 3 mit dem erklärten Ziel, lediglich „einen schnellen doppelten Espresso“ vor dem wöchentlichen Abstimmungstermin zu beziehen. Bereits um 08:19 Uhr stellte er fest, dass die Durchlaufzeit um exakt 1,8 Sekunden vom internen Referenzwert abwich.\n\n## Ablauf der Ereignisse\n\nAnstatt den Bezug abzuschließen, initiierte Herr Kûhn spontan eine vollständige Neukalibrierung der Mühle:\n\n1. **08:23 Uhr:** Beschaffung einer digitalen Feinwaage (Genauigkeit 0,01 g) sowie eines Infrarot-Thermometers aus dem Laborbestand.\n2. **08:41 Uhr:** Anbringung eines handbeschrifteten Hinweisschildes (*„Bitte nicht verstellen – Mahlgrad-Referenzmessung läuft“*).\n3. **09:12 Uhr:** Erstellung einer handgezeichneten Extraktionskurve auf der Rückseite eines ausgedruckten Raumplans; kritische Diskussion über die Crema-Dichte bei 93,4 °C Brühtemperatur.\n4. **10:05 Uhr:** Auslösung des automatischen Entkalkungs-Sperrprogramms durch versehentliche Betätigung der versteckten Servicetastenkombination.\n\n> „Eine unkalibrierte Bohne am Morgen gefährdet die strukturelle Integrität des gesamten Vormittags.“ — Randvermerk aus dem Messprotokoll.\n\n## Folgen und Wiederherstellung\n\nZwölf Kolleginnen und Kollegen wichen zwischenzeitlich auf löslichen Tee aus. Erst nach Eintreffen des Haustechnikers um 11:20 Uhr konnte das Gerät per Reset-Sequenz wieder freigegeben werden. Alle 17 während der Testreihe entstandenen Probe-Espressi wurden ordnungsgemäß verkostet und im Dokumentanhang mit Schulnoten bewertet.",
+      "date_published": "2026-10-14T09:42:00.000Z",
+      "date_modified": "2026-10-14T09:42:00.000Z",
+      "authors": [
+        {
+          "name": "Redaktion Etage 3"
+        }
+      ],
+      "tags": [
+        "Vorfallbericht",
+        "Kaffeeküche",
+        "Siebträger",
+        "Feinwaage",
+        "Etage 3",
+        "Morgenroutine"
+      ],
+      "attachments": [
+        {
+          "url": "https://jonaskuhn6777-crypto.github.io/pdfs/48291037461829-KXQM.pdf",
+          "mime_type": "application/pdf",
+          "title": "48291037461829-KXQM.pdf"
+        }
+      ]
+    },
+    {
+      "id": "73918402651948-RTVW.pdf",
+      "url": "https://jonaskuhn6777-crypto.github.io/dokument/73918402651948-RTVW.pdf/",
+      "title": "Dienstanweisung zur symmetrischen Tacker-Ausrichtung (73918402651948-RTVW.pdf)",
+      "summary": "Ein laminierter Drei-Punkte-Leitfaden aus dem Bestand von Jonas Kûhn, der den zulässigen Winkel zwischen Heftklammer, Blattkante und Schreibtischunterlage auf ein halbes Grad genau festlegt.",
+      "content_text": "## Gegenstand der Ausarbeitung\n\nWährend einer allgemeinen Aufräumaktion wurde im oberen Schubladenfach ein professionell laminiertes Merkblatt entdeckt, das von **Jonas Kûhn** an einem ruhigen Freitagnachmittag verfasst wurde.\n\n### Verbindliche Kriterien für Heftungen\n\n- **Standard-Diagonale:** Jede Heftklammer ist exakt im 45°-Winkel zur oberen linken Blattecke zu setzen; Abweichungen über ±2° gelten als gestalterisch unruhig.\n- **Parkposition:** Nach Gebrauch ruht der Tacker parallel zur Tastaturkante im Abstand von drei Fingerbreiten zum Bleistifthalter.\n- **Klammervorrat:** Bei weniger als 15 verbleibenden Klammern im Magazin ist ein gelber Klebezettel als Frühwarnung anzubringen.\n\n## Praxistauglichkeit\n\nEine stichprobenartige Überprüfung ergab, dass sämtliche Dokumente auf Kûhns eigenem Schreibtisch tatsächlich ein verblüffend gleichmäßiges Heftbild aufwiesen. Das Laminiergerät des Hauses war nach Fertigstellung des Merkblatts allerdings zwei Tage lang durch Folienreste blockiert.",
+      "date_published": "2026-09-28T14:15:00.000Z",
+      "date_modified": "2026-09-28T14:15:00.000Z",
+      "authors": [
+        {
+          "name": "Ausschuss für Schreibtischgeometrie"
+        }
+      ],
+      "tags": [
+        "Kuriosum",
+        "Büromaterial",
+        "Tacker",
+        "Symmetrie",
+        "Laminiergerät",
+        "Ordnung"
+      ],
+      "attachments": [
+        {
+          "url": "https://jonaskuhn6777-crypto.github.io/pdfs/73918402651948-RTVW.pdf",
+          "mime_type": "application/pdf",
+          "title": "73918402651948-RTVW.pdf"
+        }
+      ]
+    },
+    {
+      "id": "61504928371640-MNZP.pdf",
+      "url": "https://jonaskuhn6777-crypto.github.io/dokument/61504928371640-MNZP.pdf/",
+      "title": "Protokoll: Das 19-Tabellen-Excel-Orakel für den Freitagskuchen (61504928371640-MNZP.pdf)",
+      "summary": "Dokumentation einer überdimensionierten Tabellenkalkulation mit bedingter Formatierung, Wetterkorrelation und Streusel-Index zur Prognose der optimalen Kuchenmenge im Büro.",
+      "content_text": "## Anlass\n\nUrsprünglich sollte lediglich abgestimmt werden, ob am kommenden Freitag ein Apfelkuchen oder ein Käsekuchen mitgebracht wird. **Jonas Kûhn** übernahm dankenswerterweise die Koordination – und lieferte 48 Stunden später eine Arbeitsmappe mit 19 verknüpften Tabellenblättern.\n\n### Architektur der Arbeitsmappe\n\n- **Blatt 1–3:** Historische Anwesenheitsquoten an Freitagen bei Regen, Sonne und Brückentag-Wahrscheinlichkeit.\n- **Blatt 4–9:** Kalibrierter *Streusel-Sättigungs-Index* inklusive Korrekturfaktor für bereits am Donnerstag verzehrte Kekse.\n- **Blatt 10–14:** Sensitivitätsanalyse für spontane Besuche aus dem Nachbarflügel.\n- **Blatt 15–19:** Makro-gestützter Kuchendurchmesser-Optimierer samt Tortendiagramm im Tortendiagramm.\n\n> „Die Formel auf Blatt 17 berechnet nicht nur die Stücke, sondern auch die Wahrscheinlichkeit, dass jemand das letzte Randstück anstandshalber halbiert.“\n\n## Ergebnis\n\nDie Prognose sagte exakt 14,5 benötigte Stücke voraus. Mitgebracht wurden schließlich zwei Bleche Blechkuchen vom Bäcker gegenüber; innerhalb von zwölf Minuten war alles restlos verputzt, womit das Modell zumindest moralisch als bestätigt gilt.",
+      "date_published": "2026-11-06T16:30:00.000Z",
+      "date_modified": "2026-11-06T16:30:00.000Z",
+      "authors": [
+        {
+          "name": "Team-Chronik"
+        }
+      ],
+      "tags": [
+        "Protokoll",
+        "Freitagskuchen",
+        "Tabellenkalkulation",
+        "Statistik",
+        "Streusel-Index",
+        "Planung"
+      ],
+      "attachments": [
+        {
+          "url": "https://jonaskuhn6777-crypto.github.io/pdfs/61504928371640-MNZP.pdf",
+          "mime_type": "application/pdf",
+          "title": "61504928371640-MNZP.pdf"
+        }
+      ]
+    },
+    {
+      "id": "90472816359204-HFDL.pdf",
+      "url": "https://jonaskuhn6777-crypto.github.io/dokument/90472816359204-HFDL.pdf/",
+      "title": "Eilantrag zur Einführung einer offiziellen Büropflanzen-Chronik (90472816359204-HFDL.pdf)",
+      "summary": "Formvollendeter Antrag von Jonas Kûhn zur lückenlosen Erfassung von Gießzyklen, Blattneigung und Sonnenstunden der Fensterbank-Monstera im Westflügel.",
+      "content_text": "## Antragstext\n\nHiermit wird die unverzügliche Einrichtung eines revisionssicheren Pflegetagebuchs für die drei Gemeinschaftspflanzen im Westflügel beantragt – insbesondere für die große **Monstera deliciosa** (*„Objekt Grün-01“*).\n\n### Begründung\n\nIn den vergangenen Wochen kam es wiederholt zu unkoordinierten Doppelbewässerungen, nachdem zwei verschiedene Teams unabhängig voneinander „nur kurz etwas nachgegossen“ hatten. Der Untersetzer meldete am Dienstagmorgen kritischen Pegelstand.\n\n### Vorgeschlagene Maßnahmen\n\n1. Einführung einer kleinen Drehscheibe am Übertopf mit den Zuständen *Trocken*, *Optimiert* und *Bitte 5 Tage ignorieren*.\n2. Quartalsweise Fotodokumentation neuer Luftwurzeln aus einheitlicher Perspektive.\n3. Benennung eines stellvertretenden Gießbeauftragten für die Urlaubszeit.\n\n## Beschlusslage\n\nDer Antrag wurde einstimmig mit einem Schmunzeln angenommen. Die Drehscheibe hängt bis heute am Topfrand, und die Monstera treibt seither drei neue Blätter pro Monat.",
+      "date_published": "2026-08-19T11:05:00.000Z",
+      "date_modified": "2026-08-19T11:05:00.000Z",
+      "authors": [
+        {
+          "name": "Jonas Kûhn"
+        }
+      ],
+      "tags": [
+        "Eilantrag",
+        "Büropflanzen",
+        "Monstera",
+        "Gießplan",
+        "Westflügel",
+        "Eilantrag"
+      ],
+      "attachments": [
+        {
+          "url": "https://jonaskuhn6777-crypto.github.io/pdfs/90472816359204-HFDL.pdf",
+          "mime_type": "application/pdf",
+          "title": "90472816359204-HFDL.pdf"
+        }
+      ]
+    },
+    {
+      "id": "35819204762815-BGCY.pdf",
+      "url": "https://jonaskuhn6777-crypto.github.io/dokument/35819204762815-BGCY.pdf/",
+      "title": "Abschlussbericht: Der spontane Kabelmanagement-Kreuzzug unter Konferenztisch B (35819204762815-BGCY.pdf)",
+      "summary": "Wie aus einem kurzzeitigen Wackelkontakt am HDMI-Adapter eine vierstündige Klettband-Operation mit farbcodierten Kabelkanälen und Etikettendrucker wurde.",
+      "content_text": "## Auslöser\n\nBei einer Präsentation flackerte das Bild am Konferenzraum-Monitor für zwei Sekunden. Während alle anderen bereits zum nächsten Tagesordnungspunkt übergingen, tauchte **Jonas Kûhn** unter Konferenztisch B ab – und kehrte erst nach dem Abendbrot wieder vollständig ans Tageslicht zurück.\n\n## Durchgeführte Arbeiten\n\n- **Bestandsaufnahme:** Entwirrung von 14 Metern historisch gewachsener Verlängerungskabel, darunter zwei vergessene VGA-Kabel aus dem Jahr 2014.\n- **Farbcodierung:** Vergabe von Klettschlaufen in Blau (Netzwerk), Grau (Strom) und Weiß (Video).\n- **Beschriftung:** Jeder Stecker erhielt am Ein- und Ausgang ein gedrucktes Etikett mit laufender Nummer und Verwendungszweck.\n\n> „Jetzt weiß man endlich, welches Netzteil zu welchem Stecker gehört, ohne drei Mal unter dem Tisch hochgucken zu müssen.“\n\n## Nachwirkung\n\nDas Ergebnis unter Konferenztisch B sieht seither aus wie die Rückseite eines Ausstellungsstücks. Einziger Nebeneffekt: Der Vorrat an 12-mm-Schriftband für den Etikettendrucker war für die gesamte restliche Woche erschöpft.",
+      "date_published": "2026-11-21T17:50:00.000Z",
+      "date_modified": "2026-11-21T17:50:00.000Z",
+      "authors": [
+        {
+          "name": "IT-Betriebsstelle"
+        }
+      ],
+      "tags": [
+        "Vorfallbericht",
+        "Kabelmanagement",
+        "Konferenzraum B",
+        "Etikettendrucker",
+        "Klettband",
+        "HDMI"
+      ],
+      "attachments": [
+        {
+          "url": "https://jonaskuhn6777-crypto.github.io/pdfs/35819204762815-BGCY.pdf",
+          "mime_type": "application/pdf",
+          "title": "35819204762815-BGCY.pdf"
+        }
+      ]
+    },
+    {
+      "id": "82746190358271-QWSJ.pdf",
+      "url": "https://jonaskuhn6777-crypto.github.io/dokument/82746190358271-QWSJ.pdf/",
+      "title": "Anhang: Vollständiges Glossar der Kûhn'schen Konferenzraum-Begrifflichkeiten (82746190358271-QWSJ.pdf)",
+      "summary": "Alphabetisches Nachschlagewerk zu wiederkehrenden Redewendungen, Abkürzungen und Whiteboard-Diagrammen aus dem Arbeitsalltag von Jonas Kûhn.",
+      "content_text": "## Zweck des Glossars\n\nZur Einarbeitung neuer Teammitglieder dokumentiert dieser Anhang zentrale Begriffe, die bei spontanen Whiteboard-Sitzungen mit **Jonas Kûhn** regelmäßig fallen.\n\n### Ausgewählte Einträge\n\n- **„Kurzer Reality-Check“:** Kündigt eine mindestens 25-minütige Skizze mit drei verschiedenen Stiftfarben an.\n- **„Minimalinvasiver Schnickschnack“:** Bezeichnung für ein Zusatzfeature, das eigentlich niemand verlangt hat, aber am Ende alle heimlich nützlich finden.\n- **„Der Vollständigkeit halber“:** Signalisiert, dass gleich eine Fußnote mit drei weiteren Unterpunkten eröffnet wird.\n- **„Phase Null Komma Fünf“:** Ein Provisorium, das so sauber beschriftet wird, dass es fünf Jahre im Einsatz bleibt.\n- **„Parkplatz-Kästchen“:** Ein Rechteck ganz rechts auf dem Whiteboard, in dem Ideen landen, die niemals vergessen und genauso selten wieder aufgegriffen werden.\n\n## Pflegehinweis\n\nDieses Verzeichnis wird fortlaufend ergänzt, sobald neue Wortschöpfungen in Meetings protokolliert werden.",
+      "date_published": "2026-12-02T10:12:00.000Z",
+      "date_modified": "2026-12-02T10:12:00.000Z",
+      "authors": [
+        {
+          "name": "Archivredaktion"
+        }
+      ],
+      "tags": [
+        "Anhang",
+        "Glossar",
+        "Whiteboard",
+        "Redewendungen",
+        "Konferenzraum",
+        "Nachschlagewerk"
+      ],
+      "attachments": [
+        {
+          "url": "https://jonaskuhn6777-crypto.github.io/pdfs/82746190358271-QWSJ.pdf",
+          "mime_type": "application/pdf",
+          "title": "82746190358271-QWSJ.pdf"
+        }
+      ]
+    }
+  ]
+}

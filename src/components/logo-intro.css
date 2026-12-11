@@ -1,0 +1,482 @@
+/* ==========================================================================
+   International Department of FILES (Jonas Kûhn) — Logo Intro Curtain
+   Authoritative governmental engraving & architectural curtain reveal.
+   GPU-only animated properties: transform, opacity, clip-path, stroke-dashoffset.
+   ========================================================================== */
+
+.idf-intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-seal-navy, #122647);
+  border-bottom: 3px solid var(--color-accent-gold, #e5a000);
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 480ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1));
+  will-change: transform;
+}
+
+.idf-intro-curtain[data-state="exiting"] {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+/* Inner architectural 1px hairline stage */
+.idf-intro-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(229, 160, 0, 0.16);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .idf-intro-frame {
+    inset: 24px;
+  }
+}
+
+/* Crisp 90-degree architectural corner brackets on the inner stage */
+.idf-intro-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.idf-intro-corner--tl {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(229, 160, 0, 0.45);
+  border-left: 1px solid rgba(229, 160, 0, 0.45);
+}
+
+.idf-intro-corner--tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid rgba(229, 160, 0, 0.45);
+  border-right: 1px solid rgba(229, 160, 0, 0.45);
+}
+
+.idf-intro-corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid rgba(229, 160, 0, 0.45);
+  border-left: 1px solid rgba(229, 160, 0, 0.45);
+}
+
+.idf-intro-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid rgba(229, 160, 0, 0.45);
+  border-right: 1px solid rgba(229, 160, 0, 0.45);
+}
+
+/* Central lockup layout: stacked centered <640px, side-by-side >=640px */
+.idf-intro-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 0 28px;
+  max-width: 820px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .idf-intro-stage {
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+    padding: 0 40px;
+    text-align: left;
+  }
+}
+
+/* Seal container + concentric engraving SVG */
+.idf-seal-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 136px;
+  height: 136px;
+  opacity: 0;
+  transform: scale(0.92);
+  animation: idfSealEnter 560ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))
+    40ms forwards;
+}
+
+@media (min-width: 640px) {
+  .idf-seal-wrap {
+    width: 172px;
+    height: 172px;
+  }
+}
+
+.idf-seal-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--color-seal-navy, #122647);
+}
+
+.idf-seal-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Single crisp diagonal sheen pass across the gold rope seal */
+.idf-seal-sheen {
+  position: absolute;
+  inset: -12%;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 246, 214, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  transform: translate3d(-190%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+  animation: idfSealSheen 640ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1))
+    500ms forwards;
+}
+
+/* Precision SVG overlay around the seal */
+.idf-seal-svg {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.idf-ring-outer {
+  fill: none;
+  stroke: var(--color-accent-gold, #e5a000);
+  stroke-width: 1.5;
+  stroke-dasharray: 591;
+  stroke-dashoffset: 591;
+  transform-origin: 100px 100px;
+  transform: rotate(-90deg);
+  animation: idfRingDrawOuter 680ms
+    var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 100ms forwards;
+}
+
+.idf-ring-inner {
+  fill: none;
+  stroke: var(--color-accent-gold, #e5a000);
+  stroke-width: 1;
+  stroke-opacity: 0.45;
+  stroke-dasharray: 541;
+  stroke-dashoffset: -541;
+  transform-origin: 100px 100px;
+  transform: rotate(-90deg);
+  animation: idfRingDrawInner 600ms
+    var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 180ms forwards;
+}
+
+.idf-reticle {
+  stroke: var(--color-accent-gold, #e5a000);
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+  opacity: 0;
+  animation: idfReticleIn 340ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))
+    260ms forwards;
+}
+
+/* Typographic identity block */
+.idf-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .idf-identity {
+    align-items: flex-start;
+  }
+}
+
+.idf-gold-bar {
+  width: 68px;
+  height: 3px;
+  background-color: var(--color-accent-gold, #e5a000);
+  margin-bottom: 14px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: idfBarDraw 420ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))
+    220ms forwards;
+}
+
+.idf-wordmark {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  color: #ffffff;
+}
+
+.idf-wordmark-line {
+  display: block;
+  clip-path: inset(0 0 100% 0);
+  animation: idfClipReveal 440ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))
+    forwards;
+}
+
+.idf-wordmark-line--1 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  animation-delay: 320ms;
+}
+
+.idf-wordmark-line--2 {
+  margin-top: 2px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  animation-delay: 380ms;
+}
+
+@media (min-width: 640px) {
+  .idf-wordmark-line--1 {
+    font-size: 21px;
+  }
+  .idf-wordmark-line--2 {
+    font-size: 48px;
+  }
+}
+
+.idf-subkicker {
+  margin: 14px 0 0;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold, #e5a000);
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  animation: idfKickerIn 380ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))
+    540ms forwards;
+}
+
+/* Sharp rectangular skip button */
+.idf-skip-btn {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  padding: 7px 14px;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@media (min-width: 640px) {
+  .idf-skip-btn {
+    right: 36px;
+    bottom: 34px;
+  }
+}
+
+.idf-skip-btn:active {
+  transform: scale(0.97);
+}
+
+.idf-skip-btn:focus-visible {
+  outline: 2px solid var(--color-accent-gold, #e5a000);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .idf-skip-btn:hover {
+    color: var(--color-accent-gold, #e5a000);
+    border-color: var(--color-accent-gold, #e5a000);
+  }
+}
+
+/* Keyframes */
+@keyframes idfSealEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes idfSealSheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-190%, 0, 0) skewX(-20deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(340%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes idfRingDrawOuter {
+  from {
+    stroke-dashoffset: 591;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes idfRingDrawInner {
+  from {
+    stroke-dashoffset: -541;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes idfReticleIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+@keyframes idfBarDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes idfClipReveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes idfKickerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes idfReducedFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: calm opacity fade-in (300ms) & fade-out (250ms), no transforms/clips/sheen */
+@media (prefers-reduced-motion: reduce) {
+  .idf-intro-curtain {
+    animation: idfReducedFadeIn 300ms ease forwards;
+    transition: opacity 250ms ease;
+    will-change: opacity;
+  }
+
+  .idf-intro-curtain[data-state="exiting"] {
+    transform: none;
+    opacity: 0;
+  }
+
+  .idf-seal-wrap {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .idf-seal-sheen {
+    display: none;
+    animation: none;
+  }
+
+  .idf-ring-outer,
+  .idf-ring-inner {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .idf-reticle {
+    opacity: 0.85;
+    animation: none;
+  }
+
+  .idf-gold-bar {
+    transform: scaleX(1);
+    animation: none;
+  }
+
+  .idf-wordmark-line {
+    clip-path: none;
+    animation: none;
+  }
+
+  .idf-subkicker {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .idf-skip-btn {
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .idf-skip-btn:active {
+    transform: none;
+  }
+}

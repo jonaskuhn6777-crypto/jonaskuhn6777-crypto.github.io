@@ -72,6 +72,17 @@ export function ArchiveExplorer({
   }, [refreshFromStore]);
 
   useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void refreshFromStore();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [refreshFromStore]);
+
+  useEffect(() => {
     setQuery(urlQ);
     setCategory(urlCat);
   }, [urlQ, urlCat]);

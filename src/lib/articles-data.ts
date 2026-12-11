@@ -15,6 +15,7 @@ export interface ArticleRecord {
   fileName: string | null;
   fileMime: string | null;
   fileSize: number | null;
+  filePath?: string | null;
   pageCount: number;
   wordCount: number;
   createdAt: string;
@@ -105,6 +106,7 @@ export function getInitialSeedArticles(): ArticleRecord[] {
     fileName: null,
     fileMime: null,
     fileSize: null,
+    filePath: null,
     pageCount: seed.pageCount,
     wordCount: countWords(seed.title, seed.summary, seed.content, ""),
     createdAt: seed.createdAt,

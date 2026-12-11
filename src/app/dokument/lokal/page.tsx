@@ -51,7 +51,7 @@ function LocalDocumentResolver() {
         />
         <div className="mx-auto max-w-[1140px] px-4 py-12 sm:px-6">
           <div className="border border-[var(--color-border-subtle)] bg-[var(--color-breadcrumb-bg)] p-6 text-[14px] text-[var(--color-text-muted)]">
-            Akte wird aus dem lokalen Archiv geladen…
+            Akte wird aus dem Archiv geladen…
           </div>
         </div>
       </>
@@ -71,8 +71,8 @@ function LocalDocumentResolver() {
           <div className="max-w-2xl">
             <PageTitleBar
               kicker="AKTENANFRAGE · INTERNATIONAL DEPARTMENT OF FILES"
-              title="Akte nicht im Browser-Speicher gefunden"
-              subtitle="Diese Akte wurde in diesem Browser nicht hinterlegt oder bereits entfernt."
+              title="Akte nicht im Archiv gefunden"
+              subtitle="Diese Akte existiert nicht im Archiv oder wurde bereits entfernt."
               showShareButton={false}
             />
             <div className="mt-4 flex flex-wrap gap-3">

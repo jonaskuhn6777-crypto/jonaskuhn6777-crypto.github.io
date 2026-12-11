@@ -15,20 +15,10 @@ import {
   type SortOrder,
   type UpdateArticleInput,
 } from "./articles-data";
-import {
-  generateFancyDocId,
-  normalizeCategory,
-} from "./doc-id";
+import { generateFancyDocId, normalizeCategory } from "./doc-id";
 import { generateArticlePdf } from "./pdf-generator";
 import { buildArticleMarkdown, getSiteUrl } from "./seo";
-
-const DB_NAME = "idf-jonas-kuhn-archiv-db";
-const DB_VERSION = 1;
-const STORE_ARTICLES = "articles";
-const STORE_DELETED = "deleted";
-const STORE_FILES = "files";
-const LS_ARTICLES_KEY = "idf-archiv-articles-v1";
-const LS_DELETED_KEY = "idf-archiv-deleted-v1";
+import { DOSSIER_BUCKET, getSupabaseClient } from "./supabase";
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = new Set([
@@ -40,170 +30,107 @@ const ALLOWED_EXTENSIONS = new Set([
   ".json",
 ]);
 
-interface StoredFileRecord {
-  docId: string;
-  blob: Blob;
-  fileName: string;
-  fileMime: string;
+interface ArticleRow {
+  id: number;
+  doc_id: string;
+  title: string;
+  summary: string;
+  content: string;
+  extracted_text: string;
+  category: string;
+  tags: string[] | null;
+  author: string;
+  incident_date: string;
+  file_name: string | null;
+  file_mime: string | null;
+  file_size: number | null;
+  file_path: string | null;
+  page_count: number;
+  word_count: number;
+  is_seed: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
-function openDb(): Promise<IDBDatabase | null> {
-  if (typeof window === "undefined" || !("indexedDB" in window)) {
-    return Promise.resolve(null);
-  }
-  return new Promise((resolve) => {
-    try {
-      const req = window.indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if (!db.objectStoreNames.contains(STORE_ARTICLES)) {
-          db.createObjectStore(STORE_ARTICLES, { keyPath: "docId" });
-        }
-        if (!db.objectStoreNames.contains(STORE_DELETED)) {
-          db.createObjectStore(STORE_DELETED, { keyPath: "docId" });
-        }
-        if (!db.objectStoreNames.contains(STORE_FILES)) {
-          db.createObjectStore(STORE_FILES, { keyPath: "docId" });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => resolve(null);
-    } catch {
-      resolve(null);
-    }
-  });
-}
-
-function idbGetAll<T>(db: IDBDatabase, storeName: string): Promise<T[]> {
-  return new Promise((resolve) => {
-    try {
-      const tx = db.transaction(storeName, "readonly");
-      const req = tx.objectStore(storeName).getAll();
-      req.onsuccess = () => resolve((req.result as T[]) ?? []);
-      req.onerror = () => resolve([]);
-    } catch {
-      resolve([]);
-    }
-  });
-}
-
-function idbGet<T>(
-  db: IDBDatabase,
-  storeName: string,
-  key: string,
-): Promise<T | null> {
-  return new Promise((resolve) => {
-    try {
-      const tx = db.transaction(storeName, "readonly");
-      const req = tx.objectStore(storeName).get(key);
-      req.onsuccess = () => resolve((req.result as T | undefined) ?? null);
-      req.onerror = () => resolve(null);
-    } catch {
-      resolve(null);
-    }
-  });
-}
-
-function idbPut<T>(
-  db: IDBDatabase,
-  storeName: string,
-  value: T,
-): Promise<void> {
-  return new Promise((resolve, reject) => {
-    try {
-      const tx = db.transaction(storeName, "readwrite");
-      tx.objectStore(storeName).put(value);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error ?? new Error("IndexedDB write failed"));
-    } catch (err) {
-      reject(err);
-    }
-  });
-}
-
-function idbDelete(
-  db: IDBDatabase,
-  storeName: string,
-  key: string,
-): Promise<void> {
-  return new Promise((resolve) => {
-    try {
-      const tx = db.transaction(storeName, "readwrite");
-      tx.objectStore(storeName).delete(key);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => resolve();
-    } catch {
-      resolve();
-    }
-  });
-}
-
-function readLocalFallback(): {
-  articles: ArticleRecord[];
-  deleted: string[];
-} {
-  try {
-    const rawA = window.localStorage.getItem(LS_ARTICLES_KEY);
-    const rawD = window.localStorage.getItem(LS_DELETED_KEY);
-    return {
-      articles: rawA ? (JSON.parse(rawA) as ArticleRecord[]) : [],
-      deleted: rawD ? (JSON.parse(rawD) as string[]) : [],
-    };
-  } catch {
-    return { articles: [], deleted: [] };
-  }
-}
-
-function writeLocalFallback(articles: ArticleRecord[], deleted: string[]): void {
-  try {
-    window.localStorage.setItem(LS_ARTICLES_KEY, JSON.stringify(articles));
-    window.localStorage.setItem(LS_DELETED_KEY, JSON.stringify(deleted));
-  } catch {
-    // Ignore storage quota errors
-  }
+function rowToArticleRecord(row: ArticleRow): ArticleRecord {
+  return {
+    id: row.id,
+    docId: row.doc_id,
+    title: row.title,
+    summary: row.summary ?? "",
+    content: row.content ?? "",
+    extractedText: row.extracted_text ?? "",
+    category: normalizeCategory(row.category),
+    tags: Array.isArray(row.tags) ? row.tags : [],
+    author: row.author ?? "Archivredaktion",
+    incidentDate: row.incident_date,
+    fileName: row.file_name ?? null,
+    fileMime: row.file_mime ?? null,
+    fileSize: row.file_size ?? null,
+    filePath: row.file_path ?? null,
+    pageCount: Math.max(1, row.page_count || 1),
+    wordCount: Math.max(0, row.word_count || 0),
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    isSeed: Boolean(row.is_seed),
+  };
 }
 
 export async function loadAllArticles(): Promise<ArticleRecord[]> {
-  const seeds = getInitialSeedArticles();
-  const db = await openDb();
-
-  let customArticles: ArticleRecord[] = [];
-  let deletedIds = new Set<string>();
-
-  if (db) {
-    const stored = await idbGetAll<ArticleRecord>(db, STORE_ARTICLES);
-    const delRows = await idbGetAll<{ docId: string }>(db, STORE_DELETED);
-    customArticles = stored;
-    deletedIds = new Set(delRows.map((d) => d.docId));
-    db.close();
-  } else if (typeof window !== "undefined") {
-    const fb = readLocalFallback();
-    customArticles = fb.articles;
-    deletedIds = new Set(fb.deleted);
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return getInitialSeedArticles().sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt),
+    );
   }
 
-  const byId = new Map<string, ArticleRecord>();
-  for (const seed of seeds) {
-    if (!deletedIds.has(seed.docId)) {
-      byId.set(seed.docId, seed);
+  try {
+    const { data, error } = await supabase
+      .from("articles")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error || !data) {
+      console.error("Failed to load articles from Supabase:", error);
+      return getInitialSeedArticles().sort((a, b) =>
+        b.createdAt.localeCompare(a.createdAt),
+      );
     }
-  }
-  for (const custom of customArticles) {
-    if (!deletedIds.has(custom.docId)) {
-      byId.set(custom.docId, custom);
-    }
-  }
 
-  return Array.from(byId.values()).sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt),
-  );
+    return (data as ArticleRow[]).map(rowToArticleRecord);
+  } catch (err) {
+    console.error("Failed to load articles from Supabase:", err);
+    return getInitialSeedArticles().sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt),
+    );
+  }
 }
 
 export async function getClientArticleByDocId(
   docId: string,
 ): Promise<ArticleRecord | null> {
-  const all = await loadAllArticles();
-  return all.find((a) => a.docId === docId) ?? null;
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return getInitialSeedArticles().find((a) => a.docId === docId) ?? null;
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from("articles")
+      .select("*")
+      .eq("doc_id", docId)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Failed to fetch article from Supabase:", error);
+      return getInitialSeedArticles().find((a) => a.docId === docId) ?? null;
+    }
+
+    return data ? rowToArticleRecord(data as ArticleRow) : null;
+  } catch (err) {
+    console.error("Failed to fetch article from Supabase:", err);
+    return getInitialSeedArticles().find((a) => a.docId === docId) ?? null;
+  }
 }
 
 function stripDiacriticsAndLower(value: string): string {
@@ -420,6 +347,11 @@ export async function publishClientArticle(
   input: CreateArticleInput,
   file?: File | null,
 ): Promise<{ article: ArticleRecord; extractionNote?: string }> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error("Archiv-Datenbank ist derzeit nicht konfiguriert.");
+  }
+
   const existing = await loadAllArticles();
   const existingIds = new Set(existing.map((a) => a.docId));
 
@@ -434,6 +366,7 @@ export async function publishClientArticle(
   let fileSize: number | null = input.fileSize ?? null;
   let pageCount = input.pageCount;
   let extractionNote: string | undefined;
+  let ext = "";
 
   if (file) {
     if (file.size === 0) {
@@ -442,7 +375,7 @@ export async function publishClientArticle(
     if (file.size > MAX_UPLOAD_BYTES) {
       throw new Error("Die Datei überschreitet das maximale Limit von 15 MB.");
     }
-    const ext = getFileExtension(file.name, file.type);
+    ext = getFileExtension(file.name, file.type);
     if (!ext || !ALLOWED_EXTENSIONS.has(ext)) {
       throw new Error(
         "Nicht unterstütztes Dateiformat. Erlaubt sind PDF, TXT, MD, CSV und JSON.",
@@ -496,17 +429,21 @@ export async function publishClientArticle(
     title = deriveTitleFromFilename(fileName);
   }
   if (!title) {
-    throw new Error("Bitte geben Sie einen Aktentitel an oder laden Sie eine Datei hoch.");
+    throw new Error(
+      "Bitte geben Sie einen Aktentitel an oder laden Sie eine Datei hoch.",
+    );
   }
 
   let content = input.content.trim();
   if (!content && fileName) {
     content = extractedText
-      ? `Hochgeladenes Quelldokument **${fileName}** (${pageCount ?? 1} ${(pageCount ?? 1) === 1 ? "Seite" : "Seiten"}).\n\nDer vollständige Text des Dokuments wurde automatisch ausgelesen und in die lokale Volltextsuche aufgenommen.`
+      ? `Hochgeladenes Quelldokument **${fileName}** (${pageCount ?? 1} ${(pageCount ?? 1) === 1 ? "Seite" : "Seiten"}).\n\nDer vollständige Text des Dokuments wurde automatisch ausgelesen und in die Volltextsuche aufgenommen.`
       : `Hochgeladenes Quelldokument **${fileName}**. ${extractionNote ?? ""}`.trim();
   }
   if (!content) {
-    throw new Error("Bitte verfassen Sie einen Artikelinhalt oder hängen Sie ein Dokument an.");
+    throw new Error(
+      "Bitte verfassen Sie einen Artikelinhalt oder hängen Sie ein Dokument an.",
+    );
   }
 
   const summary =
@@ -541,51 +478,77 @@ export async function publishClientArticle(
     pageCount ?? Math.ceil(Math.max(1, wordCount) / 340),
   );
 
-  const article: ArticleRecord = {
-    id: Date.now(),
-    docId,
-    title,
-    summary,
-    content,
-    extractedText,
-    category,
-    tags,
-    author,
-    incidentDate,
-    fileName,
-    fileMime,
-    fileSize,
-    pageCount: finalPages,
-    wordCount,
-    createdAt: now,
-    updatedAt: now,
-    isSeed: false,
-  };
+  let uploadedFilePath: string | null = null;
+  if (file) {
+    const safeDocId = docId.replace(/[^a-zA-Z0-9._-]/g, "_");
+    uploadedFilePath = `${safeDocId}/${Date.now()}${ext || ".bin"}`;
 
-  const db = await openDb();
-  if (db) {
-    await idbPut(db, STORE_ARTICLES, article);
-    if (file) {
-      await idbPut<StoredFileRecord>(db, STORE_FILES, {
-        docId,
-        blob: file,
-        fileName: file.name,
-        fileMime: fileMime || "application/octet-stream",
+    const { error: uploadError } = await supabase.storage
+      .from(DOSSIER_BUCKET)
+      .upload(uploadedFilePath, file, {
+        contentType: fileMime || "application/octet-stream",
+        upsert: true,
       });
+
+    if (uploadError) {
+      throw new Error(
+        `Datei konnte nicht hochgeladen werden: ${uploadError.message}`,
+      );
     }
-    db.close();
-  } else {
-    const fb = readLocalFallback();
-    writeLocalFallback([article, ...fb.articles], fb.deleted);
   }
 
-  return { article, extractionNote };
+  const { data, error: insertError } = await supabase
+    .from("articles")
+    .insert({
+      doc_id: docId,
+      title,
+      summary,
+      content,
+      extracted_text: extractedText,
+      category,
+      tags,
+      author,
+      incident_date: incidentDate,
+      file_name: fileName,
+      file_mime: fileMime,
+      file_size: fileSize,
+      file_path: uploadedFilePath,
+      page_count: finalPages,
+      word_count: wordCount,
+      is_seed: false,
+      created_at: now,
+      updated_at: now,
+    })
+    .select("*")
+    .single();
+
+  if (insertError || !data) {
+    if (uploadedFilePath) {
+      await supabase.storage
+        .from(DOSSIER_BUCKET)
+        .remove([uploadedFilePath])
+        .catch(() => {});
+    }
+    throw new Error(
+      `Akte konnte nicht gespeichert werden: ${insertError?.message ?? "Unbekannter Fehler"}`,
+    );
+  }
+
+  return {
+    article: rowToArticleRecord(data as ArticleRow),
+    extractionNote,
+  };
 }
 
 export async function updateClientArticle(
   docId: string,
   patch: UpdateArticleInput,
 ): Promise<ArticleRecord | null> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error("Archiv-Datenbank ist derzeit nicht konfiguriert.");
+  }
+
   const existing = await getClientArticleByDocId(docId);
   if (!existing) return null;
 
@@ -627,51 +590,65 @@ export async function updateClientArticle(
       ? patch.incidentDate.trim()
       : existing.incidentDate;
 
-  const updated: ArticleRecord = {
-    ...existing,
-    title,
-    summary,
-    content,
-    category,
-    tags,
-    author,
-    incidentDate,
-    wordCount: countWords(title, summary, content, existing.extractedText),
-    updatedAt: new Date().toISOString(),
-    isSeed: false,
-  };
+  const wordCount = countWords(title, summary, content, existing.extractedText);
+  const updatedAt = new Date().toISOString();
 
-  const db = await openDb();
-  if (db) {
-    await idbPut(db, STORE_ARTICLES, updated);
-    db.close();
-  } else {
-    const fb = readLocalFallback();
-    const filtered = fb.articles.filter((a) => a.docId !== docId);
-    writeLocalFallback([updated, ...filtered], fb.deleted);
+  const { data, error } = await supabase
+    .from("articles")
+    .update({
+      title,
+      summary,
+      content,
+      category,
+      tags,
+      author,
+      incident_date: incidentDate,
+      word_count: wordCount,
+      updated_at: updatedAt,
+    })
+    .eq("doc_id", docId)
+    .select("*")
+    .single();
+
+  if (error || !data) {
+    throw new Error(
+      `Akte konnte nicht aktualisiert werden: ${error?.message ?? "Unbekannter Fehler"}`,
+    );
   }
 
-  return updated;
+  return rowToArticleRecord(data as ArticleRow);
 }
 
 export async function deleteClientArticle(docId: string): Promise<boolean> {
-  const db = await openDb();
-  if (db) {
-    await idbDelete(db, STORE_ARTICLES, docId);
-    await idbDelete(db, STORE_FILES, docId);
-    if (isSeedDocId(docId)) {
-      await idbPut(db, STORE_DELETED, { docId });
-    }
-    db.close();
-    return true;
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error("Archiv-Datenbank ist derzeit nicht konfiguriert.");
   }
 
-  const fb = readLocalFallback();
-  const filtered = fb.articles.filter((a) => a.docId !== docId);
-  const nextDeleted = isSeedDocId(docId)
-    ? Array.from(new Set([...fb.deleted, docId]))
-    : fb.deleted;
-  writeLocalFallback(filtered, nextDeleted);
+  const { data: existingRow } = await supabase
+    .from("articles")
+    .select("file_path")
+    .eq("doc_id", docId)
+    .maybeSingle();
+
+  const { error } = await supabase
+    .from("articles")
+    .delete()
+    .eq("doc_id", docId);
+
+  if (error) {
+    throw new Error(`Akte konnte nicht gelöscht werden: ${error.message}`);
+  }
+
+  const filePath = (existingRow as { file_path?: string | null } | null)
+    ?.file_path;
+  if (filePath) {
+    await supabase.storage
+      .from(DOSSIER_BUCKET)
+      .remove([filePath])
+      .catch(() => {});
+  }
+
   return true;
 }
 
@@ -679,18 +656,35 @@ export async function openOrDownloadArticlePdf(
   article: ArticleRecord,
   forceDownload = false,
 ): Promise<void> {
-  let blob: Blob | null = null;
+  const supabase = getSupabaseClient();
+  if (article.filePath && article.fileMime === "application/pdf" && supabase) {
+    const { data } = supabase.storage
+      .from(DOSSIER_BUCKET)
+      .getPublicUrl(
+        article.filePath,
+        forceDownload ? { download: article.docId } : undefined,
+      );
 
-  const db = await openDb();
-  if (db) {
-    const fileRec = await idbGet<StoredFileRecord>(db, STORE_FILES, article.docId);
-    db.close();
-    if (fileRec && fileRec.fileMime === "application/pdf") {
-      blob = fileRec.blob;
+    if (data?.publicUrl) {
+      if (forceDownload) {
+        const a = document.createElement("a");
+        a.href = data.publicUrl;
+        a.download = article.docId;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } else {
+        window.open(data.publicUrl, "_blank", "noopener,noreferrer");
+      }
+      return;
     }
   }
 
-  if (!blob && article.isSeed && isSeedDocId(article.docId)) {
+  if (
+    article.isSeed &&
+    isSeedDocId(article.docId) &&
+    article.createdAt === article.updatedAt
+  ) {
     const href = getStaticPdfHref(article.docId);
     if (forceDownload) {
       const a = document.createElement("a");
@@ -705,11 +699,8 @@ export async function openOrDownloadArticlePdf(
     return;
   }
 
-  if (!blob) {
-    const bytes = await generateArticlePdf(article);
-    blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
-  }
-
+  const bytes = await generateArticlePdf(article);
+  const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
   const url = URL.createObjectURL(blob);
   if (forceDownload) {
     const a = document.createElement("a");
@@ -726,7 +717,11 @@ export async function openOrDownloadArticlePdf(
 }
 
 export function openOrDownloadArticleMarkdown(article: ArticleRecord): void {
-  if (article.isSeed && isSeedDocId(article.docId)) {
+  if (
+    article.isSeed &&
+    isSeedDocId(article.docId) &&
+    article.createdAt === article.updatedAt
+  ) {
     window.open(getStaticRawHref(article.docId), "_blank", "noopener,noreferrer");
     return;
   }
